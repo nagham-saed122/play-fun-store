@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Play&Fun — Card & Board Games Store</title>
+  <meta name="description" content="Play&Fun — a joyful collection of card & board games. Gather friends, train your brain, and enjoy unforgettable game nights." />
+  <meta name="keywords" content="board games, card games, family games, play, tabletop" />
+  <!-- AOS animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <style>
+    /* ===========================
+       Colors & variables
+       =========================== */
+    :root{
+      --bg: #071021;
+      --panel: #0b1220;
+      --accent1: #ff7a59;    /* coral */
+      --accent2: #ffd36b;    /* sunny yellow */
+      --muted: #9aa5b1;
+      --glass: rgba(255,255,255,0.04);
+      --radius: 16px;
+      --maxw: 1100px;
+      --shadow: 0 12px 30px rgba(2,6,23,0.6);
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial;
+    }
+
+    /* ===========================
+       Global
+       =========================== */
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:
+      linear-gradient(180deg,#071021 0%, #0f1724 60%);color:#fff}
+    a{color:inherit}
+    main{max-width:var(--maxw);margin:0 auto;padding:20px;}
+    .container{padding:24px}
+    .section{padding:48px 16px}
+    h1,h2,h3{margin:0 0 12px 0}
+    p{margin:0 0 16px 0;color:var(--muted)}
+    /* header */
+    header {
+      position:sticky;top:0;z-index:60;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(8,12,20,0.6), rgba(8,12,20,0.25));
+      border-bottom:1px solid rgba(255,255,255,0.03);
+    }
+    .nav-inner{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 20px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:52px;height:52px;border-radius:12px;
+      background:linear-gradient(135deg,var(--accent1),var(--accent2));
+      display:flex;align-items:center;justify-content:center;font-weight:800;color:#081022;
+      box-shadow:0 8px 20px rgba(255,122,89,0.14);
+      font-size:18px;
+    }
+    .brand h1{font-size:18px;color:var(--accent2);letter-spacing:0.6px}
+    nav ul{display:flex;gap:14px;list-style:none;margin:0;padding:0}
+    nav a{padding:8px 12px;border-radius:10px;font-weight:600;color:var(--muted);text-decoration:none}
+    nav a:hover{color:#fff;background:rgba(255,255,255,0.03)}
+    /* Hero */
+    .hero{
+      display:grid;align-items:center;gap:18px;
+      grid-template-columns:1fr; padding:64px 16px;
+      background:
+       radial-gradient(800px 400px at 10% 20%, rgba(255,122,89,0.06), transparent 10%),
+       radial-gradient(600px 300px at 90% 80%, rgba(255,211,107,0.04), transparent 10%);
+    }
+    .hero-inner{display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center}
+    .hero-title{font-size:2.4rem;color:var(--accent2);background:linear-gradient(90deg,var(--accent2),#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .hero p{max-width:760px}
+    .hero-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:14px;
+      font-weight:700;color:#071022;text-decoration:none;border:none;cursor:pointer;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+    }
+    .btn-primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));}
+    .btn-outline{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    /* hero visual */
+    .hero-visual{width:100%;max-width:780px;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,0.03)}
+    .hero-visual img{display:block;width:100%;height:auto}
+    /* Products grid */
+    .products{display:grid;grid-template-columns:repeat(1,1fr);gap:18px}
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));
+      border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 24px rgba(2,6,23,0.5);
+      transition: transform .28s ease, box-shadow .28s ease;
+    }
+    .card:hover{transform:translateY(-8px);box-shadow:0 18px 50px rgba(2,6,23,0.6)}
+    .card img{width:120px;height:90px;object-fit:cover;border-radius:10px;flex-shrink:0}
+    .card .meta{flex:1}
+    .card h3{color:var(--accent2);margin-bottom:6px}
+    .price{font-weight:800;color:var(--accent1);margin-left:8px}
+    .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .tag{font-size:12px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.03);color:var(--muted)}
+    .actions{display:flex;gap:8px;align-items:center}
+    /* grid responsive */
+    @media(min-width:720px){
+      .hero{grid-template-columns:1fr 460px}
+      .products{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(min-width:1000px){
+      .products{grid-template-columns:repeat(3,1fr)}
+    }
+
+    /* Features (why play) */
+    .features-grid{display:grid;grid-template-columns:repeat(1,1fr);gap:14px}
+    .feature{background:var(--glass);padding:18px;border-radius:12px;display:flex;gap:12px;align-items:center}
+    .feature .icon{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:20px;color:#081022}
+    @media(min-width:720px){
+      .features-grid{grid-template-columns:repeat(3,1fr)}
+    }
+
+    /* CTA section */
+    .big-cta{padding:36px;border-radius:14px;background:linear-gradient(90deg, rgba(255,122,89,0.08), rgba(255,211,107,0.04));text-align:center}
+    .big-cta h2{color:var(--accent2);margin-bottom:8px}
+    .big-cta p{color:var(--muted);margin-bottom:18px}
+
+    /* Footer */
+    footer{margin-top:30px;background:linear-gradient(180deg,#071021,#081022);padding:28px;border-radius:12px;color:var(--muted)}
+    .socials{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:10px}
+    .socials a{display:inline-flex;gap:10px;align-items:center;padding:10px 14px;border-radius:12px;text-decoration:none;color:var(--muted);background:rgba(255,255,255,0.02)}
+    .socials a:hover{transform:translateY(-4px);color:#fff;background:linear-gradient(90deg,var(--accent1),var(--accent2))}
+
+    /* Modal (Order form) */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:120}
+    .modal{width:100%;max-width:720px;background:linear-gradient(180deg,#08121a,#0d1724);border-radius:14px;padding:20px;border:1px solid rgba(255,255,255,0.04)}
+    .modal h3{color:var(--accent2)}
+    .form-row{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+    label{font-size:14px;color:var(--muted)}
+    input[type="text"],input[type="tel"],textarea,select{
+      background:rgb(255, 255, 255);border:1px solid rgba(255,255,255,0.06);padding:12px;border-radius:10px;color:#fff;
+    }
+    textarea{min-height:110px;resize:vertical}
+    .submit{background:linear-gradient(90deg,var(--accent1),var(--accent2));padding:12px 18px;border-radius:12px;border:none;color:#081022;font-weight:800;cursor:pointer}
+    .close-btn{background:transparent;border:none;color:var(--muted);cursor:pointer}
+
+    /* tiny toast */
+    .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:#081022;color:#fff;padding:10px 14px;border-radius:8px;display:none;z-index:200}
+
+
+    /* Style for product select dropdown */
+select {
+  background: #fff;       /* White background */
+  color: #0f172a;         /* Dark navy text */
+  font-weight: 600;
+  border: 1px solid rgba(0,0,0,0.2);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+select option {
+  background: #fff;       /* White background */
+  color: #0f172a;         /* Dark navy text */
+  font-weight: 500;
+}
+
+input[type="text"],
+input[type="tel"],
+textarea {
+  background: #fff;        /* white background */
+  border: 1px solid rgba(0,0,0,0.2);
+  padding: 12px;
+  border-radius: 10px;
+  color: #0f172a;          /* dark navy text */
+  font-weight: 600;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #475569;          /* softer navy/gray for placeholder text */
+}
+
+
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="logo">PF</div>
+        <div>
+          <h1>Play&Fun</h1>
+          <div style="font-size:12px;color:var(--muted)">Card & Board Games Store</div>
+        </div>
+      </div>
+
+      <nav aria-label="Site Navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#why">Why Play?</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="hero section">
+      <div class="hero-inner" data-aos="fade-up">
+        <div class="kicker" style="font-size:14px;color:var(--muted)">New arrivals • Family favorites</div>
+        <h2 class="hero-title">Gather friends — play unforgettable games 🎲</h2>
+        <p>Board & card games that bring laughter, spark strategy, and create memories. Perfect for game nights and family gatherings.</p>
+
+        <div class="hero-cta">
+          <button class="btn btn-primary" id="open-order" title="Order Now">Order Your Game</button>
+          <a class="btn btn-outline" href="#products">Browse Games</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" data-aos="zoom-in">
+        <img src="https://wyrmwoodgaming.com/wp-content/uploads/2024/01/modular-gaming-table-featured.jpg" alt="Board games on table">
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products" class="section container">
+      <h2 data-aos="fade-right">Featured Products</h2>
+      <p data-aos="fade-right" data-aos-delay="80">Hand-picked card & board games ready to ship. Click "Order" to start an order via WhatsApp.</p>
+
+      <div class="products" id="products-grid">
+        <!-- Product 1 -->
+        <article class="card" data-aos="fade-up" data-product='{"id":1,"title":"Explora Card","price":"250","img":"https://images.unsplash.com/photo-1587730729357-8e4c0e9d3a3d?auto=format&fit=crop&w=800&q=80"}'>
+          <img src="https://geojango.com/cdn/shop/products/explorer-cards-game.jpg?v=1706826516&width=1000" alt="Explora Card">
+          <div class="meta">
+            <h3>explorer-cards-game <span class="price">EGP 250</span></h3>
+            <p>Fast-paced card game for family nights. Easy rules, big fun.</p>
+            <div class="tags">
+              <span class="tag">2-6 players</span><span class="tag">~30 min</span><span class="tag">casual</span>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary order-now">Order</button>
+            <button class="btn btn-outline view-more">Details</button>
+          </div>
+        </article>
+
+        <!-- Product 2 -->
+        <article class="card" data-aos="fade-up" data-aos-delay="80" data-product='{"id":2,"title":"Castle Tactics","price":"420","img":"https://images.unsplash.com/photo-1546484959-f2f4ef2e1a5b?auto=format&fit=crop&w=800&q=80"}'>
+          <img src="https://play-lh.googleusercontent.com/pCrJ0gQnHASgJowNAFrZV758P9cDBuTzj7gIQ08e50goCFxVsQmYmvqSwjTeq0R1bCE=w240-h480-rw" alt="Castle Tactics">
+          <div class="meta">
+            <h3>Castle Tactics <span class="price">EGP 420</span></h3>
+            <p>Strategic board game with alliances and tactics. Deep and rewarding.</p>
+            <div class="tags">
+              <span class="tag">2-4 players</span><span class="tag">60-90 min</span><span class="tag">strategy</span>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary order-now">Order</button>
+            <button class="btn btn-outline view-more">Details</button>
+          </div>
+        </article>
+
+        <!-- Product 3 -->
+        <article class="card" data-aos="fade-up" data-aos-delay="160" data-product='{"id":3,"title":"Family Trivia","price":"180","img":"https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80"}'>
+          <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80" alt="Family Trivia">
+          <div class="meta">
+            <h3>Family Trivia <span class="price">EGP 180</span></h3>
+            <p>Fun trivia for all ages — laughs guaranteed.</p>
+            <div class="tags">
+              <span class="tag">3-8 players</span><span class="tag">~45 min</span><span class="tag">party</span>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary order-now">Order</button>
+            <button class="btn btn-outline view-more">Details</button>
+          </div>
+        </article>
+
+        <!-- Additional sample product -->
+        <article class="card" data-aos="fade-up" data-aos-delay="240" data-product='{"id":4,"title":"Speed Draft","price":"200","img":"https://images.unsplash.com/photo-1599058917218-2ad8b7f9c3c2?auto=format&fit=crop&w=800&q=80"}'>
+          <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2415430/header.jpg?t=1750261733" alt="Speed Draft">
+          <div class="meta">
+            <h3>Speed Draft <span class="price">EGP 200</span></h3>
+            <p>Quick draft-style card game — competitive and fun.</p>
+            <div class="tags">
+              <span class="tag">2-6 players</span><span class="tag">20-40 min</span><span class="tag">fast</span>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary order-now">Order</button>
+            <button class="btn btn-outline view-more">Details</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Why Play -->
+    <section id="why" class="section container" data-aos="fade-up">
+      <h2>Why Play Board & Card Games?</h2>
+      <p>Games are more than entertainment — they build connections, sharpen minds, and create stories you remember.</p>
+
+      <div class="features-grid" style="margin-top:18px">
+        <div class="feature" data-aos="fade-right">
+          <div class="icon">🎉</div>
+          <div>
+            <h3>Group Entertainment</h3>
+            <p>Perfect for gatherings, parties, and cozy nights in.</p>
+          </div>
+        </div>
+
+        <div class="feature" data-aos="fade-up" data-aos-delay="80">
+          <div class="icon">👨‍👩‍👧‍👦</div>
+          <div>
+            <h3>For All Ages</h3>
+            <p>Games designed to be enjoyed by kids, teens, and adults alike.</p>
+          </div>
+        </div>
+
+        <div class="feature" data-aos="fade-left" data-aos-delay="160">
+          <div class="icon">🧠</div>
+          <div>
+            <h3>Develop Thinking</h3>
+            <p>Improve planning, strategy, and problem-solving skills.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Big CTA -->
+    <section class="section container">
+      <div class="big-cta" data-aos="zoom-in">
+        <h2>Ready to Play?</h2>
+        <p>Order your favorite game now or contact us for more info. Fast shipping and secure payment options available.</p>
+        <div style="margin-top:12px">
+          <button class="btn btn-primary" id="open-order-2">Order via WhatsApp</button>
+          <a class="btn btn-outline" href="#contact">Contact Us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Social -->
+    <section id="contact" class="section container" data-aos="fade-up">
+      <h2>Contact & Follow</h2>
+      <p>Have a question? Want a bulk order? Reach out on WhatsApp or follow us on social media.</p>
+
+      <div class="socials" style="margin-top:12px">
+        <a href="https://www.facebook.com/share/17Udre2tqg/" target="_blank" aria-label="Facebook">
+          <!-- FB icon inline -->
+          <svg width="18" height="18" viewBox="0 0 320 512" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06H293V6.26S277.36 0 256.11 0c-73.61 0-121.46 44.38-121.46 124.72V195.3H86.41V288h48.24v224h92.66V288z"/></svg>
+          <span style="opacity:.95;margin-left:8px">Facebook</span>
+        </a>
+
+        <a href="https://www.instagram.com/nagham.ahmed.saed?igsh=MXd2b2xhM295MHMwaw==" target="_blank" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9S160.5 370.9 224.1 370.9 339 319.6 339 255.9 287.7 141 224.1 141zm0 190.7c-41.9 0-75.9-34-75.9-75.9s34-75.9 75.9-75.9 75.9 34 75.9 75.9-34 75.9-75.9 75.9zm146.4-194.3c0 14.9-12 26.9-26.9 26.9s-26.9-12-26.9-26.9 12-26.9 26.9-26.9 26.9 12 26.9 26.9zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9S357.9 9.6 322 7.9c-35.9-1.7-143.6-1.7-179.5 0-35.9 1.7-67.7 9.9-93.9 36.2S9.6 154.1 7.9 190c-1.7 35.9-1.7 143.6 0 179.5 1.7 35.9 9.9 67.7 36.2 93.9s58 34.5 93.9 36.2c35.9 1.7 143.6 1.7 179.5 0 35.9-1.7 67.7-9.9 93.9-36.2s34.5-58 36.2-93.9c1.7-35.9 1.7-143.6 0-179.5z"/></svg>
+          <span style="opacity:.95;margin-left:8px">Instagram</span>
+        </a>
+
+        <a href="https://wa.me/201276578367" target="_blank" aria-label="WhatsApp">
+          <svg width="18" height="18" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M380.9 97.1C339-14.6 193.6-31.6 105.7 56.4c-60.8 60.8-72.7 151.4-34.4 224.7L24.1 488l213.6-47.3c70.5 31.5 155.3 17.9 213.6-40.4 87.9-87.9 70.9-233.3-41.7-303.2zM398 380.1c-45.5 45.5-112.6 59-171 34.1l-11.4-5.1-126.3 28 27-123.7-5.5-11.1c-25.7-51.7-15.6-114.2 25.7-155.5 61.1-61.1 160.2-61.1 221.3 0 61.1 61.1 61.1 160.1.2 221.3zM308 313.4c-4.6 4.6-13.2 9.1-18.4 10.4-4.8 1-11 1.8-18.2-1.1-4.2-1.6-9.7-3.2-16.7-6.3-29.4-12.8-48.6-42.7-50.1-44.6-1.5-1.8-12-15.9-12-30.4s7.6-21.6 10.6-24.6c2.8-2.8 6.1-3.6 8.1-3.6 2 0 4 0 5.7.1 1.8.1 4.3-.7 6.7 5.1 2.6 6.3 8.3 21.7 9 23.3.7 1.5 1.2 3.3.2 5.2s-1.5 3.3-2.9 5.1c-1.5 1.8-3.1 4-4.4 5.5-1.5 1.5-3.1 3.2-1.3 6.3 1.8 3.2 7.8 12.8 16.8 20.7 11.5 10.2 21.3 13.4 24.5 14.9 3.2 1.4 5.1 1.2 7-0.7s8-9.3 10.2-12.6c2.1-3.3 4.3-2.7 7-1.6 2.9 1.1 18.6 8.8 21.8 10.4s-5.4 2.4 6.1 3.7c.7 1.4.7 8.1-3.9 12.7z"/></svg>
+          <span style="opacity:.95;margin-left:8px">WhatsApp</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div style="max-width:var(--maxw);margin:0 auto;text-align:center">
+        <p style="color:var(--muted)">© 2025 Play&Fun. All rights reserved.</p>
+        <p style="color:var(--muted);font-size:13px;margin-top:8px">Built with ❤️</p>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ORDER MODAL -->
+  <div id="modal" class="modal-backdrop" role="dialog" aria-hidden="true">
+    <div class="modal" role="document" aria-modal="true" aria-labelledby="modal-title">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <h3 id="modal-title">Place an Order</h3>
+        <button class="close-btn" id="close-modal" aria-label="Close">✕</button>
+      </div>
+
+      <form id="order-form" autocomplete="on">
+        <div class="form-row">
+          <label for="product">Selected product</label>
+          <select id="product" name="product">
+            <!-- options filled dynamically -->
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" placeholder="Your name" required />
+        </div>
+
+        <div class="form-row">
+          <label for="phone">Phone (WhatsApp)</label>
+          <input id="phone" name="phone" type="tel" placeholder="+20XXXXXXXXX" required />
+        </div>
+
+        <div class="form-row">
+          <label for="note">Message / Notes</label>
+          <textarea id="note" name="note" placeholder="Any extra info (address, quantity, color...)"></textarea>
+        </div>
+
+        <div style="display:flex;gap:10px;align-items:center;margin-top:10px">
+          <button type="submit" class="submit">Send via WhatsApp</button>
+          <button type="button" class="close-btn" id="cancel-modal">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- JS: AOS + behavior -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 900, once: true });
+
+    // ============= Config - replace the phone with your WhatsApp number =============
+    const CONFIG = {
+      whatsappNumber: "201276578367", // REPLACE_ME: country code + number (no +) e.g. 201234567890
+      storeName: "Play&Fun"
+    };
+
+    // Utilities
+    function showToast(msg, ms = 2200){
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(()=> t.style.display = 'none', ms);
+    }
+
+    // Fill product select from product cards
+    function collectProducts(){
+      const cards = Array.from(document.querySelectorAll('.card'));
+      return cards.map(c => {
+        try {
+          const p = JSON.parse(c.getAttribute('data-product'));
+          return p;
+        } catch(e){
+          return null;
+        }
+      }).filter(Boolean);
+    }
+
+    const products = collectProducts();
+
+    function populateProductSelect(){
+      const sel = document.getElementById('product');
+      sel.innerHTML = '';
+      products.forEach(p=>{
+        const opt = document.createElement('option');
+        opt.value = JSON.stringify(p);
+        opt.textContent = p.title + " — EGP " + p.price;
+        sel.appendChild(opt);
+      });
+    }
+
+    // Modal open / close
+    const modal = document.getElementById('modal');
+    const openBtns = document.querySelectorAll('.order-now');
+    const openHero = document.getElementById('open-order');
+    const openHero2 = document.getElementById('open-order-2');
+
+    function openModal(preselectProduct=null){
+      populateProductSelect();
+      if(preselectProduct){
+        // select option that matches id
+        const sel = document.getElementById('product');
+        for(let i=0;i<sel.options.length;i++){
+          try {
+            const p = JSON.parse(sel.options[i].value);
+            if(p.id === preselectProduct.id){ sel.selectedIndex = i; break; }
+          } catch(e){}
+        }
+      }
+      modal.style.display = 'flex';
+      modal.setAttribute('aria-hidden','false');
+      document.getElementById('name').focus();
+    }
+    function closeModal(){
+      modal.style.display = 'none';
+      modal.setAttribute('aria-hidden','true');
+    }
+
+    openBtns.forEach((b, idx)=>{
+      b.addEventListener('click', (e)=>{
+        // if button sits inside a card, pick that card's product
+        const card = b.closest('.card');
+        let pre = null;
+        if(card){
+          const p = JSON.parse(card.getAttribute('data-product'));
+          pre = p;
+        }
+        openModal(pre);
+      });
+    });
+    openHero && openHero.addEventListener('click', ()=> openModal());
+    openHero2 && openHero2.addEventListener('click', ()=> openModal());
+
+    document.getElementById('close-modal').addEventListener('click', closeModal);
+    document.getElementById('cancel-modal').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e)=>{ if(e.target === modal) closeModal(); });
+
+    // Order form submit -> open WhatsApp with prefilled message & save local
+    const orderForm = document.getElementById('order-form');
+    orderForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const product = JSON.parse(orderForm.product.value);
+      const name = orderForm.name.value.trim();
+      const phone = orderForm.phone.value.trim();
+      const note = orderForm.note.value.trim();
+
+      if(!name || !phone){ showToast("Please enter name and phone."); return; }
+
+      // Compose message
+const rawMessage = 
+  ` New Order from ${CONFIG.storeName}\n\n` +
+  ` Game: ${product.title} (EGP ${product.price})\n` +
+  ` Name: ${name}\n` +
+  ` Phone: ${phone}\n` +
+  ` Notes: ${note}`;
+
+const message = encodeURIComponent(rawMessage);
+
+      // Save order locally (as a backup)
+      const orders = JSON.parse(localStorage.getItem('playfun_orders') || '[]');
+      orders.push({product, name, phone, note, createdAt: new Date().toISOString()});
+      localStorage.setItem('playfun_orders', JSON.stringify(orders));
+
+      // Open WhatsApp chat
+      const wa = `https://wa.me/${CONFIG.whatsappNumber}?text=${message}`;
+      window.open(wa, '_blank');
+
+      showToast("Opening WhatsApp...");
+
+      // Close modal after small delay
+      setTimeout(()=> closeModal(), 900);
+      orderForm.reset();
+    });
+
+    // quick "Details" behavior: for demo show alert or expand
+    document.querySelectorAll('.view-more').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const card = btn.closest('.card');
+        const p = JSON.parse(card.getAttribute('data-product'));
+        alert(`${p.title}\n\nPrice: EGP ${p.price}\n\nDescription:\n${card.querySelector('.meta p').textContent}`);
+      });
+    });
+
+    // Smooth nav scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+      anchor.addEventListener('click', function(e){
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target){
+          e.preventDefault();
+          target.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+
+    // Init
+    populateProductSelect();
+
+    // Accessibility: close modal with ESC
+    document.addEventListener('keydown', (ev)=>{
+      if(ev.key === "Escape") closeModal();
+    });
+
+  </script>
+</body>
+</html>
